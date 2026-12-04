@@ -1219,6 +1219,16 @@
         </div>`;
       };
       const postSurvey = surveyButton("post", RS.postSurvey.button);
+      // 인증 확인 안내: 인증 문항이 걸렸을 때만 (점수와 무관, 표시만)
+      const CC = RS.certCheck;
+      const certLinks = CC ? ((C.toolkit.find((t) => t.id === CC.links) || {}).links || []) : [];
+      const certHtml = CC && flagged.some(({ q }) => CC.questions.includes(q.id)) ? `
+          <details class="cert-check"${CC.open ? " open" : ""}>
+            <summary><strong>${esc(CC.heading)}</strong><span>${esc(CC.toggle)}</span></summary>
+            <ol class="step-list small">${CC.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+            ${certLinks.map((l) => `
+            <p class="step-link small"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>${l.path ? `<br><span class="muted">${esc(l.path)}</span>` : ""}</p>`).join("")}
+          </details>` : "";
 
       if (!checkState.counted) analytics.event("check-complete-" + level.key); // 돌아와서 다시 볼 때(새로 고침 포함)는 집계 안 함
       checkState.counted = true;
@@ -1274,6 +1284,7 @@
               <pre class="preview" id="rq-preview"></pre>
               <div class="btn-row"><button class="btn btn-primary" data-copy-request>요청 문구 복사</button></div>`
               : `<p class="muted">${esc(RQ.none)}</p>`}
+            ${certHtml}
           </section>
 
           <section class="act" id="act-report">

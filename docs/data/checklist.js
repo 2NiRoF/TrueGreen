@@ -109,6 +109,10 @@ window.GW_CHECKLIST = {
   //     {등급} 현재 등급 이름, {시작}–{끝} 현재 등급 점수 범위, {경계} 경계 점수, {n} 경계까지 남은/넘은 점수
   //   reportToggle: 신고 안내의 접힌 부분(기관 목록·준비물)을 여는 글자
   //   postSurvey: config.js surveys.post 링크가 있을 때만 결과 맨 아래에 표시
+  //   certCheck: 인증 문항(questions의 id)에 '그렇다' 또는 '모르겠음'으로 답했을 때만 근거 요청 칸 아래에 나오는 안내
+  //     steps: 한 줄 요약 (알아보기 '인증 조회하기' 5단계를 줄인 것. 그쪽을 고치면 여기도 맞춰 주세요)
+  //     links: 링크는 content.js toolkit에서 id가 이 값인 항목의 links를 그대로 씁니다
+  //     open: true면 펼친 채로, false면 toggle 글자만 보이고 눌러야 펼쳐짐
   result: {
     flaggedTitle: "확인이 필요한 원칙",
     flaggedCount: "{원칙}개 원칙 · {문항}개 문항",
@@ -123,6 +127,20 @@ window.GW_CHECKLIST = {
       down: "아래 경계({경계})보다 {n}점 위"
     },
     reportToggle: "신고할 수 있는 곳과 준비물 보기",
+    certCheck: {
+      questions: ["c4", "c5"],
+      heading: "인증 마크가 진짜인지 직접 확인해 보세요",
+      toggle: "인증 조회 5단계 보기",
+      steps: [
+        "환경표지·FSC·MSC처럼 공신력 있는 기관의 인증인지 보기",
+        "라벨에서 고유 인증번호 찾기 (예: FSC C○○○○○○)",
+        "그 번호를 공식 데이터베이스에서 조회하기",
+        "인증이 지금 유효한지, 이 제품이 인증 범위에 드는지 보기",
+        "이상하면 인증을 운영하는 기관에 제보하기"
+      ],
+      links: "cert",
+      open: false
+    },
     postSurvey: {
       heading: "체험 후 설문",
       text: "판독기를 써 본 소감을 알려 주세요. 1분이면 끝납니다.",
