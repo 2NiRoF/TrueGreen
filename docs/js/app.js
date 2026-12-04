@@ -566,7 +566,8 @@
         <div class="wrap">
           ${head("직접 확인하는 방법")}
           <ol class="steps">
-            ${C.toolkit.map((t) => `<li class="step"><h3>${esc(t.title)}</h3><p class="muted small">${esc(t.body)}</p>${(t.links || []).map((l) => `
+            ${C.toolkit.map((t) => `<li class="step${t.steps ? " step-wide" : ""}"><h3>${esc(t.title)}</h3><p class="muted small">${esc(t.body)}</p>${t.steps ? `
+              <ol class="step-list small">${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}${(t.links || []).map((l) => `
               <p class="step-link small"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>${l.path ? `<br><span class="muted">${esc(l.path)}</span>` : ""}</p>`).join("")}</li>`).join("")}
           </ol>
         </div>
@@ -1421,15 +1422,10 @@
               ${t.contact ? `<p class="small">문의: ${esc(t.contact)}</p>` : ""}
               ${t.instagram ? `<p class="small"><a href="${esc(t.instagram)}" target="_blank" rel="noopener">인스타그램 ↗</a></p>` : ""}
               <h3 style="margin-top:20px">참고한 기준</h3>
-              <ul class="member-list small muted">
-                <li>「환경기술 및 환경산업 지원법」 제16조의10</li>
-                <li>「환경성 표시·광고 관리제도에 관한 고시」</li>
-                <li>공정거래위원회, 「환경 관련 표시·광고에 관한 심사지침」 (2023 개정)</li>
-                <li>환경부·한국환경산업기술원, 「친환경 경영활동 표시·광고 가이드라인」 (2023.10)</li>
-                <li>TerraChoice, 그린워싱의 7가지 죄악</li>
-                <li>그린피스, 대기업집단 소셜미디어 그린워싱 실태 조사 (2023)</li>
-                <li>EU 지침 2024/825 (그린 전환을 위한 소비자 역량 강화)</li>
-              </ul>
+              <ul class="member-list small muted">${(C.references || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+              ${(C.advisors || []).length ? `
+              <h3 style="margin-top:20px">전문가 자문</h3>
+              <ul class="member-list small muted">${C.advisors.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
             </div>
           </div>
           <p class="disclaimer">${esc(CHECK.disclaimer)} 퀴즈에 등장하는 브랜드와 광고는 모두 가상이며, 실제 사례 페이지의 내용은 공개된 기관 발표와 언론 보도를 바탕으로 합니다.</p>

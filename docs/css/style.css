@@ -405,6 +405,13 @@ html:has(.subnav) { scroll-padding-top: calc(var(--header-h) + var(--subnav-h) +
 .step-link { margin: 0; }
 .step-link a { font-weight: 600; }
 .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-size: 2rem; font-weight: 600; color: var(--accent-strong); line-height: 1; }
+/* 확인 순서(steps)가 있는 항목: 한 줄 전체 폭 (content.js에서 맨 앞에 둠 → 화면 순서 = 번호 순서) */
+/* 칸 최소 240px: 1280px 컨테이너에서 나머지 4개가 한 줄 4칸에 딱 맞음 (200px이면 5칸이라 한 칸이 빔) */
+.steps:has(.step-wide) { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.step-wide { grid-column: 1 / -1; }
+.step-list { list-style: none; margin: 4px 0 0; padding: 0; counter-reset: sub; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px; color: var(--muted); }
+.step-list li { counter-increment: sub; display: grid; grid-template-columns: 1.6em 1fr; align-items: baseline; }
+.step-list li::before { content: counter(sub); font-weight: 700; color: var(--accent-strong); }
 .reg { display: grid; grid-template-columns: 260px 1fr; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .reg:first-child { padding-top: 0; }
 @media (max-width: 640px) { .reg { grid-template-columns: 1fr; } }
