@@ -739,6 +739,11 @@ html:has(.subnav) { scroll-padding-top: calc(var(--header-h) + var(--subnav-h) +
 .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font-weight: 600; text-decoration: none; }
 .footer-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-contact a { padding-block: calc(23px - .6em); }
+/* 공식 인스타그램: 하단 메뉴 링크와 같은 글자색·굵기·hover. 아이콘은 currentColor라 글자색을 따라감 */
+.footer-social { margin: 4px 0 0; }
+.footer-social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-weight: 600; text-decoration: none; }
+.footer-social a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.insta-glyph { flex: none; width: 20px; height: 20px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

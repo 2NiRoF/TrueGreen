@@ -1527,16 +1527,14 @@
      ============================================================ */
   document.querySelectorAll("[data-site-name]").forEach((el) => (el.textContent = CFG.siteName));
   document.querySelectorAll("[data-project]").forEach((el) => (el.textContent = (CFG.team && CFG.team.project) || ""));
-  // 푸터 문의처 (config.js team.contact·instagram 중 값이 있는 것만). 이메일 형태면 메일 링크
+  // 푸터 문의처 (config.js team.contact 값이 있을 때만). 이메일 형태면 메일 링크
+  // 인스타그램은 index.html 푸터에 고정 링크(.footer-social)로 있으므로 여기서는 넣지 않음 (중복 방지)
   (() => {
     const t = CFG.team || {}, el = document.querySelector("[data-contact]");
-    const contact = String(t.contact || "").trim(), insta = String(t.instagram || "").trim();
-    if (!el || (!contact && !insta)) return;
+    const contact = String(t.contact || "").trim();
+    if (!el || !contact) return;
     const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-    el.innerHTML = [
-      contact ? `문의 ${isMail ? `<a href="mailto:${esc(contact)}">${esc(contact)}</a>` : esc(contact)}` : "",
-      insta ? `<a href="${esc(insta)}" target="_blank" rel="noopener">인스타그램 ↗</a>` : ""
-    ].filter(Boolean).join(" · ");
+    el.innerHTML = `문의 ${isMail ? `<a href="mailto:${esc(contact)}">${esc(contact)}</a>` : esc(contact)}`;
     el.hidden = false;
   })();
   analytics.init();

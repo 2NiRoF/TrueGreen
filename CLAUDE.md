@@ -194,7 +194,9 @@
     - `html:has(.back-bar)` scroll-padding-bottom 88px (해설·알아보기 원칙이 바 밑에 가리지 않게). 390px: 해설 끝 756px < 바 위 770px
   - og:image `img/og.jpg` 1200×630 (q90, 약 110KB, 2026-11-16 교체): 생성형 AI로 만든 3D 반쪽 잎(왼쪽 반 광택 녹색, 오른쪽 반 유리) 바탕 + 왼쪽에 로고·TrueGreen, 짧은 선, 「그 ‘친환경’, / 누가 확인했나요?」(둘째 줄 #0f6b50, 76px ExtraBold), 한 줄 설명. 사진 바탕이라 PNG(600KB) 대신 JPG
     - 원본·편집용: `사진자료/OG/og-bg-leaf.png`(1733×908 바탕), `사진자료/OG/og-source.html`(Pretendard로 열어 1200×630 캡처). og:image:type image/jpeg. og:type/locale/url/image:width·height·alt, twitter:card
-  - 푸터: 하단 메뉴(홈·알아보기·사례·퀴즈·판독기·소개, `.footer-nav`, 44px) + 문의처 `[data-contact]`(config.js team.contact·instagram 중 값이 있을 때만, 이메일 형태면 mailto)
+  - 푸터: 하단 메뉴(홈·알아보기·사례·퀴즈·판독기·소개, `.footer-nav`, 44px) + 문의처 `[data-contact]`(config.js team.contact 값이 있을 때만, 이메일 형태면 mailto)
+    - 공식 인스타그램 (2026-12-07): index.html 푸터에 고정 링크 `.footer-social` (https://www.instagram.com/truegreen.eco/, 새 탭, 아이콘 + '@truegreen.eco'). 아이콘 = `assets/Instagram_Glyph_Black.svg` path를 인라인 SVG로 그대로 (Meta 가이드: 모양 수정 금지), fill currentColor, 20px, aria-hidden
+      - 중복 방지로 `[data-contact]` 스크립트에서 instagram은 뺌. config.js `team.instagram`은 소개 페이지에서만 사용
   - 확인 (390/1440px): 홈·알아보기(+원칙 진입)·사례·소개·없는 주소·퀴즈 시작/채점/결과·판독기 시작/문항/결과 - 콘솔 오류 0, 가로 넘침 0, 13px 미만 글자 0, 40px 미만 터치 대상은 a.tag(::after로 44px)뿐
 - 로고 (2026-11-16): 반쪽 잎 - 왼쪽 반은 꽉 찬 잎(진짜 초록), 오른쪽 반은 외곽선만(겉만 초록). Recraft Logo Maker로 생성
   - 원본: `사진자료/로고/truegreen-color.svg`(viewBox 4358, #2E8B3E)·`-2048.png`. 배포 파일은 원본을 높이 100 좌표로 줄이고 색을 #178f6b(--accent)로 바꾼 것
